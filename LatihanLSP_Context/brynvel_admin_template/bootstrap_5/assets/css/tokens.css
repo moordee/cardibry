@@ -1,0 +1,455 @@
+/* ==========================================================================
+   BRYNVEL — Analytics & Operations Console
+   tokens.css · design tokens, reset, base type, buttons, forms
+   Dark-first. Light theme via [data-theme="light"] on <html>.
+   ========================================================================== */
+
+:root {
+  /* ---- Surface ramp (cool blue-black) ---------------------------------- */
+  --canvas:        #0A0D12;   /* app background */
+  --surface:       #10141C;   /* panels, sidebar */
+  --surface-2:     #151A24;   /* cards */
+  --surface-3:     #1B2130;   /* hover / elevated */
+  --hairline:      #222A38;   /* borders — quiet chrome */
+  --hairline-soft: #1A2028;
+
+  /* ---- Text ramp -------------------------------------------------------- */
+  --fg:        #E8EDF6;
+  --fg-soft:   #A7B2C4;
+  --fg-mute:   #6E7A8D;
+  --fg-faint:  #4A5464;
+
+  /* ---- Signature accent: azure ----------------------------------------- */
+  --accent:       #1FB6FF;
+  --accent-soft:  #63CDFF;
+  --accent-deep:  #0A8FD1;
+  --accent-wash:  rgba(31, 182, 255, 0.12);
+  --accent-line:  rgba(31, 182, 255, 0.30);
+  --on-accent:    #04121C;
+
+  /* ---- Functional state colours (meaning only, never decoration) -------- */
+  --ok:      #34D399;
+  --ok-wash: rgba(52, 211, 153, 0.13);
+  --warn:      #FBBF24;
+  --warn-wash: rgba(251, 191, 36, 0.13);
+  --err:      #F87171;
+  --err-wash: rgba(248, 113, 113, 0.13);
+  --info:      var(--accent);
+  --info-wash: var(--accent-wash);
+
+  /* ---- Type ------------------------------------------------------------- */
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    "Azeret Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md:   1.0625rem;
+  --text-lg:   1.375rem;
+  --text-xl:   1.75rem;
+  --text-2xl:  clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem);
+  --text-hero: clamp(2.75rem, 2rem + 3.4vw, 4.25rem);   /* north-star number */
+
+  /* ---- Space ------------------------------------------------------------ */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+
+  /* ---- Shape ------------------------------------------------------------ */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+
+  /* ---- Elevation — deliberately restrained (quiet chrome) --------------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.70);
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --dur-fast: 130ms;
+  --dur: 220ms;
+  --dur-slow: 520ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- Shell metrics ---------------------------------------------------- */
+  --rail-w: 254px;
+  --rail-w-collapsed: 68px;
+  --topbar-h: 60px;
+
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Bootstrap defaults mapped to the Brynvel theme. */
+  --bs-body-bg: var(--canvas);
+  --bs-body-color: var(--fg);
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--text-base);
+  --bs-body-line-height: 1.55;
+  --bs-border-color: var(--hairline);
+  --bs-primary: var(--accent);
+  --bs-primary-rgb: 31, 182, 255;
+  --bs-link-color: var(--fg);
+  --bs-link-color-rgb: 232, 237, 246;
+  --bs-link-hover-color: var(--fg);
+  --bs-link-hover-color-rgb: 232, 237, 246;
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Light theme — a genuine second surface ramp, not an inversion afterthought
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
+  --canvas:        #F4F7FB;
+  --surface:       #FFFFFF;
+  --surface-2:     #FFFFFF;
+  --surface-3:     #EEF3F9;
+  --hairline:      #DCE4EF;
+  --hairline-soft: #E8EEF6;
+
+  --fg:       #0D1520;
+  --fg-soft:  #45566C;
+  --fg-mute:  #6B7C93;
+  --fg-faint: #97A5B8;
+
+  --accent:      #0F8FD6;
+  --accent-soft: #2FA8EA;
+  --accent-deep: #0A6EA6;
+  --accent-wash: rgba(15, 143, 214, 0.10);
+  --accent-line: rgba(15, 143, 214, 0.28);
+  --on-accent:   #FFFFFF;
+
+  --ok:   #0E9F6E;
+  --warn: #B45309;
+  --err:  #DC2626;
+  --ok-wash:   rgba(14, 159, 110, 0.11);
+  --warn-wash: rgba(180, 83, 9, 0.11);
+  --err-wash:  rgba(220, 38, 38, 0.10);
+
+  --shadow-sm: 0 1px 2px rgba(16, 32, 56, 0.06);
+  --shadow-md: 0 8px 24px -10px rgba(16, 32, 56, 0.16);
+  --shadow-lg: 0 24px 60px -22px rgba(16, 32, 56, 0.24);
+
+  --bs-primary-rgb: 15, 143, 214;
+  --bs-link-color-rgb: 13, 21, 32;
+  --bs-link-hover-color-rgb: 13, 21, 32;
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+/* Any class that sets `display` outranks the hidden attribute's UA rule, which
+   silently breaks tab panels, empty states and the bulk bar. Restore it. */
+[hidden] { display: none !important; }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+a { color: inherit; text-decoration: none; }
+
+ul, ol { list-style: none; padding: 0; }
+
+table { border-collapse: collapse; width: 100%; }
+
+blockquote, figure { margin: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+::selection { background: var(--accent-wash); color: var(--fg); }
+
+/* ==========================================================================
+   Base typography
+   ========================================================================== */
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 1.22;          /* display grotesque — never below 1.15 */
+  color: var(--fg);
+}
+
+h5, h6 { margin: 0; }
+
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-lg); }
+h3 { font-size: var(--text-md); }
+h4 { font-size: var(--text-base); }
+
+p { margin: 0; line-height: 1.62; }
+
+/* Numerals: mono + tabular everywhere a figure can change or be compared. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.02em;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-mute);
+  line-height: 1.45;
+}
+
+.muted { color: var(--fg-mute); }
+.soft  { color: var(--fg-soft); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Bootstrap button components, tuned to the original Brynvel controls. */
+.btn {
+  --bs-btn-font-size: var(--text-sm);
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-x: var(--s-4);
+  --bs-btn-padding-y: 0;
+  --bs-btn-border-radius: var(--r-md);
+  --bs-btn-border-width: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: 36px;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn svg { width: 15px; height: 15px; flex: none; }
+
+.btn-primary {
+  --bs-btn-color: var(--on-accent);
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--on-accent);
+  --bs-btn-hover-bg: var(--accent-soft);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--on-accent);
+  --bs-btn-active-bg: var(--accent-deep);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--on-accent);
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: transparent;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--fg-soft);
+  --bs-btn-border-color: var(--hairline);
+  --bs-btn-hover-color: var(--fg);
+  --bs-btn-hover-bg: var(--surface-3);
+  --bs-btn-hover-border-color: var(--hairline);
+  --bs-btn-active-color: var(--fg);
+  --bs-btn-active-bg: var(--surface-3);
+  --bs-btn-active-border-color: var(--hairline);
+  --bs-btn-disabled-color: var(--fg-mute);
+  --bs-btn-disabled-border-color: var(--hairline);
+}
+
+.btn-link {
+  --bs-btn-color: var(--fg-mute);
+  --bs-btn-hover-color: var(--fg);
+  --bs-btn-active-color: var(--fg);
+  --bs-btn-padding-x: var(--s-3);
+  --bs-btn-text-decoration: none;
+  --bs-btn-hover-text-decoration: none;
+  --bs-btn-active-text-decoration: none;
+  background: transparent;
+}
+.btn-link:hover { background: var(--surface-3); }
+
+.btn-danger {
+  --bs-btn-color: var(--err);
+  --bs-btn-bg: var(--err-wash);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--err);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--err);
+  --bs-btn-active-border-color: transparent;
+}
+
+.btn-sm {
+  --bs-btn-font-size: var(--text-xs);
+  --bs-btn-padding-x: var(--s-3);
+  --bs-btn-border-radius: var(--r-md);
+  height: 30px;
+}
+
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--r-md);
+  color: var(--fg-mute);
+}
+.btn-icon:hover { background: var(--surface-3); color: var(--fg); }
+.btn-icon svg { width: 17px; height: 17px; }
+
+.btn:disabled { opacity: 0.45; pointer-events: none; }
+
+/* ==========================================================================
+   Form controls
+   ========================================================================== */
+
+.field { display: grid; gap: var(--s-2); }
+
+.field > label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+.field .hint { font-size: var(--text-xs); color: var(--fg-mute); }
+
+.form-control,
+.form-select {
+  width: 100%;
+  background-color: var(--canvas);
+  border-color: var(--hairline);
+  border-radius: var(--r-md);
+  padding: 0 var(--s-3);
+  height: 38px;
+  font-size: var(--text-sm);
+  color: var(--fg);
+  box-shadow: none;
+  transition: border-color var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease);
+}
+
+[data-theme="light"] .form-control,
+[data-theme="light"] .form-select { background-color: var(--surface); }
+
+.form-control::placeholder { color: var(--fg-faint); }
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+
+textarea.form-control {
+  height: auto;
+  padding: var(--s-3);
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.6;
+}
+
+.form-select {
+  padding-right: var(--s-6);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236E7A8D' stroke-width='1.6' stroke-linecap='round'><path d='M4 6.5 8 10.5 12 6.5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right var(--s-3) center;
+  background-size: 15px;
+  cursor: pointer;
+}
+
+.field > .form-label { margin-bottom: 0; }
+
+.form-check-input {
+  flex: none;
+  margin: 0;
+  border-color: var(--fg-faint);
+  background-color: transparent;
+  cursor: pointer;
+}
+.form-check-input:checked,
+.form-check-input:indeterminate {
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+.form-check-input:focus { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-wash); }
+
+.form-switch {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+.form-switch .form-check-input {
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  background-position: left center;
+}
+
+/* Radio card — used for plan pickers */
+.radio-card {
+  position: relative;
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.radio-card:hover { border-color: var(--fg-faint); }
+.radio-card input { position: absolute; opacity: 0; }
+.radio-card:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+.radio-card:has(input:focus-visible) { box-shadow: 0 0 0 3px var(--accent-wash); }
+
+/* ==========================================================================
+   Motion preferences
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
